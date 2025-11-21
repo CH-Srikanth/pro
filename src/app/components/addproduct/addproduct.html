@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <form [formGroup]="products" (ngSubmit)="submit()"> <!-- Bind the form to the form group -->
+
+    <div class="mb-3">
+      <label for="productTitle" class="form-label">Product Title</label>
+      <input type="text" class="form-control" id="productTitle" placeholder="Enter product title" formControlName="title">
+    </div>
+
+    <div class="mb-3">
+      <label for="productDescription" class="form-label">Product Description</label>
+      <textarea class="form-control" id="productDescription" rows="3" placeholder="Enter product description" formControlName="description"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="productPrice" class="form-label">Product Price</label>
+      <input type="number" class="form-control" id="productPrice" placeholder="Enter product price" formControlName="price">
+    </div>
+
+    <div class="mb-3">
+      <label for="productCategory" class="form-label">Product Category</label>
+      <input type="text" class="form-control" id="productCategory" placeholder="Enter product category" formControlName="category">
+    </div>
+
+    <div class="mb-3">
+      <label for="productImage" class="form-label">Product Image</label>
+      <input type="file" (change)="onFileSelected($event)" class="form-control" id="productImage" placeholder="Select product image">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+  </form>
+</div>

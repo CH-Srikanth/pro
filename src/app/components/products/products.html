@@ -1,0 +1,50 @@
+
+
+<div class="row">
+ 
+<div>
+   <a [routerLink]="['/addProduct']">
+<button class="btn btn-primary m-3"  >Add product</button> 
+</a>
+</div>
+
+  @for(product of paginatedItems(); track product.id)
+  {
+  <div class='col-4 mb-4'>
+    <div class="card h-100 p-2 shadow-sm">
+
+      <a  [routerLink]="['/product', product.id]"> <img src="{{product.image}}" class="card-img-top"
+          style="height:250px; object-fit: contain;" alt="{{product.title}}"> </a>
+
+
+      <div class="card-body">
+        <h5 class="card-title">Title:{{product.title}}</h5>
+        <p class="text-muted small">Description{{product.description}}</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">category: {{product.category}}</li>
+
+        <li class="list-group-item">Price: {{product.price}}</li>
+
+        <li class="list-group-item">Rating : {{product.rating.rate }} </li>
+      </ul>
+
+    </div>
+  </div>
+  }
+</div>
+
+<nav aria-label="..." m>
+  <ul class="pagination">
+    <li class="page-item"><a  (click)="setCurrentPage(this.currentPage - 1)" class="page-link">Previous</a></li>
+    <li class="page-item"><a class="page-link" href="#">1</a></li>
+    <li class="page-item ">
+      <a class="page-link" (click)="setCurrentPage(2)" aria-current="page">2</a>
+    </li>
+    <li class="page-item"><a class="page-link" (click)="setCurrentPage(3)">3</a></li>
+    <li class="page-item"><a class="page-link" (click)="setCurrentPage(this.currentPage + 1)">Next</a></li>
+  </ul>
+  
+</nav>
+
+

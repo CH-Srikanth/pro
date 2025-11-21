@@ -1,0 +1,59 @@
+
+<div class="container">
+    @if(isLoginMode){
+    <form [formGroup]="LoginForm" (ngSubmit)="onSubmit()">
+        <div class="col-12">
+            <h1 style="text-align: center;">Welcome to Login page</h1>
+        </div>
+        <div class="row mt-5">
+            <div class="col-6 d-flex align-items-center" style="font-family: justify; font-size: large;">
+                <label for="email" class="col-2 col-form-label">email:</label>
+
+                <input type="text" class="form-control" id="email"  formControlName="email" placeholder="Enter Username">
+            </div>
+
+            <div class="w-100"></div>
+
+            <div class="col-6 d-flex align-items-center mt-2">
+                <label for="password" class="col-2 col-form-label">Password:</label>
+
+                <!-- The key change: use the 'input-group' wrapper -->
+                <div class="input-group">
+                    <input [type]="showPassword ? 'text' : 'password'" class="form-control" formControlName="Password" placeholder="Password"
+                        id="password" />
+
+                    <!-- Use 'input-group-text' for the icon container -->
+                    <span class="input-group-text" (click)="togglePasswordVisibility()">
+                        <!-- Use Font Awesome or Bootstrap Icons as per your project's setup -->
+                        <i class="bi" [ngClass]="{ 'bi-eye': showPassword, 'bi-eye-slash': !showPassword }"></i>
+                    </span>
+                </div>
+            </div>
+
+
+            <div class="w-100"></div>
+
+
+            <div class="w-100"></div>
+
+            <div class="col-4 d-flex align-items-end mt-2">
+                <button class="btn btn-primary" type="submit" [disabled]="!LoginForm.valid">Login</button>
+            </div>
+
+        </div>
+        <button type="button" class="btn btn-link" (click)="toggleMode()">
+            {{ isLoginMode ? 'Create an account' : 'Already have an account? Login' }}
+        </button>
+    </form>
+}
+    <!-- *ngIf="!isLoginMode" -->
+     @else(){
+    <div >
+        <app-register></app-register>
+        <button type="button" class="btn btn-link" (click)="toggleMode()">
+            {{ isLoginMode ? 'Create an account' : 'Already have an account? Login' }}
+        </button>
+    </div>
+    }
+
+</div>

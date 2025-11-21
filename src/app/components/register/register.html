@@ -1,0 +1,141 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1 style="text-align: center;">Register Here</h1>
+        </div>
+        <div class="col-6 offset-3">
+             <!-- <form [formGroup]="RegisterForm" (ngSubmit)="onSubmit()">
+                <div class="mb-3">
+                    <label for="firstName" class="form-label">firstName:</label>
+                    <input type="text" class="form-control" id="firstName" formControlName="firstName"
+                        placeholder="Enter firstName">
+                </div>
+                <div class="mb-3">
+                    <label for="middleName" class="form-label">middleName:</label>
+                    <input type="text" class="form-control" id="middleName" formControlName="middleName"
+                        placeholder="Enter middleName">
+                </div>
+                <div class="mb-3">
+                    <label for="lastName" class="form-label">lastName:</label>
+                    <input type="text" class="form-control" id="lastName" formControlName="lastName"
+                        placeholder="Enter lastName">
+                </div>
+
+                <div class="mb-3">
+                    <label for="Email" class="form-label">Email:</label>
+                    <input type="text" class="form-control" id="Email" formControlName="Email"
+                        placeholder="Enter Email">
+                </div> -->
+                <!-- FIXED: Added formControlName="Password" -->
+  <!-- <div class="mb-3">
+    <label for="Password" class="form-label">Password:</label>
+    <div class="input-group">
+      <input [type]="showPassword ? 'text' : 'password'" class="form-control" 
+             placeholder="Password" id="password" formControlName="Password" />
+      <span class="input-group-text" (click)="togglePasswordVisibility()">
+        <i class="bi" [ngClass]="{ 'bi-eye': showPassword, 'bi-eye-slash': !showPassword }"></i>
+      </span>
+    </div>
+  </div> -->
+  
+  <!-- FIXED: Added formControlName="ConfirmPassword" -->
+  <!-- <div class="mb-3">
+    <label for="ConfirmPassword" class="form-label">Confirm Password:</label>
+    <div class="input-group">
+      <input [type]="confirmShowPassword ? 'text' : 'password'" class="form-control" 
+             placeholder="Confirm Password" id="ConfirmPassword" formControlName="ConfirmPassword" />
+      <span class="input-group-text" (click)="toggleConfirmPasswordVisibility()">
+        <i class="bi" [ngClass]="{ 'bi-eye': confirmShowPassword, 'bi-eye-slash': !confirmShowPassword }"></i>
+      </span>
+    </div>
+  </div>
+                <div class="mb-3">
+                    <label for="PhoneNumber" class="form-label">PhoneNumber:</label>
+                    <input type="tel" class="form-control" id="PhoneNumber" formControlName="PhoneNumber"
+                        placeholder="Enter PhoneNumber">
+                </div>
+
+                <button class="btn btn-primary" type="submit" [disabled]="!RegisterForm.valid">Register</button>
+            </form>  -->
+        
+
+            <form [formGroup]="RegisterForm" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label for="firstName" class="form-label">First Name:</label>
+    <input type="text" class="form-control" id="firstName" formControlName="firstName"
+           placeholder="Enter first name">
+  </div>
+  
+  <div class="mb-3">
+    <label for="middleName" class="form-label">Middle Name:</label>
+    <input type="text" class="form-control" id="middleName" formControlName="middleName"
+           placeholder="Enter middle name">
+  </div>
+  
+  <div class="mb-3">
+    <label for="lastName" class="form-label">Last Name:</label>
+    <input type="text" class="form-control" id="lastName" formControlName="lastName"
+           placeholder="Enter last name">
+  </div>
+
+  <div class="mb-3">
+    <label for="Email" class="form-label">Email:</label>
+    <input type="email" class="form-control" id="Email" formControlName="Email"
+           placeholder="Enter Email">
+  </div>
+  
+  <!-- FIXED: Added formControlName="Password" -->
+  <div class="mb-3">
+    <label for="Password" class="form-label">Password:</label>
+    <div class="input-group">
+      <input [type]="showPassword ? 'text' : 'password'" class="form-control" 
+             placeholder="Password" id="password" formControlName="Password" />
+      <span class="input-group-text" (click)="togglePasswordVisibility()">
+        <i class="bi" [ngClass]="{ 'bi-eye': showPassword, 'bi-eye-slash': !showPassword }"></i>
+      </span>
+    </div>
+  </div>
+  
+  <!-- FIXED: Added formControlName="ConfirmPassword" -->
+  <div class="mb-3">
+    <label for="ConfirmPassword" class="form-label">Confirm Password:</label>
+    <div class="input-group">
+      <input [type]="confirmShowPassword ? 'text' : 'password'" class="form-control" 
+             placeholder="Confirm Password" id="ConfirmPassword" formControlName="ConfirmPassword" />
+      <span class="input-group-text" (click)="toggleConfirmPasswordVisibility()">
+        <i class="bi" [ngClass]="{ 'bi-eye': confirmShowPassword, 'bi-eye-slash': !confirmShowPassword }"></i>
+      </span>
+    </div>
+  </div>
+  
+  <div class="mb-3">
+    <label for="PhoneNumber" class="form-label">Phone Number:</label>
+    <input type="tel" class="form-control" id="PhoneNumber" formControlName="PhoneNumber"
+           placeholder="Enter PhoneNumber">
+  </div>
+
+  <!-- Debug: Check form status -->
+  <!-- Enhanced Debug Info -->
+<div class="alert alert-info">
+  <strong>Form Status:</strong><br>
+  Valid: {{ RegisterForm.valid }}<br>
+  Invalid: {{ RegisterForm.invalid }}<br>
+  Form Errors: {{ RegisterForm.errors | json }}<br>
+  <hr>
+  <strong>Field Status:</strong><br>
+  First Name: {{ RegisterForm.get('firstName')?.valid }} ({{ RegisterForm.get('firstName')?.errors | json }})<br>
+  Last Name: {{ RegisterForm.get('lastName')?.valid }} ({{ RegisterForm.get('lastName')?.errors | json }})<br>
+  Email: {{ RegisterForm.get('Email')?.valid }} ({{ RegisterForm.get('Email')?.errors | json }})<br>
+  Password: {{ RegisterForm.get('Password')?.valid }} ({{ RegisterForm.get('Password')?.errors | json }})<br>
+  Confirm Password: {{ RegisterForm.get('ConfirmPassword')?.valid }} ({{ RegisterForm.get('ConfirmPassword')?.errors | json }})<br>
+  Phone: {{ RegisterForm.get('PhoneNumber')?.valid }} ({{ RegisterForm.get('PhoneNumber')?.errors | json }})<br>
+  <hr>
+  <strong>Password Value:</strong> "{{ RegisterForm.get('Password')?.value }}"
+</div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="RegisterForm.invalid">
+    Register
+  </button>
+</form>
+        </div>
+    </div>
